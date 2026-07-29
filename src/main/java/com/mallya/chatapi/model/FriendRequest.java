@@ -1,6 +1,6 @@
 package com.mallya.chatapi.model;
 
-import com.mallya.chatapi.enums.Status;
+import com.mallya.chatapi.enums.RequestStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -20,7 +20,7 @@ public class FriendRequest {
     @JoinColumn(name ="receiver_id")
     private User receiver;
     @Enumerated(EnumType.STRING)
-    private Status status;
+    private RequestStatus requestStatus;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 

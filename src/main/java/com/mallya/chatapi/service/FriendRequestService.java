@@ -3,7 +3,7 @@ package com.mallya.chatapi.service;
 import com.mallya.chatapi.dto.friends.FriendRequestResponseDTO;
 import com.mallya.chatapi.dto.friends.FriendResponseDTO;
 import com.mallya.chatapi.dto.util.UtilDTO;
-import com.mallya.chatapi.enums.Status;
+import com.mallya.chatapi.enums.RequestStatus;
 import com.mallya.chatapi.exceptions.FriendRequestException;
 import com.mallya.chatapi.exceptions.UserException;
 import com.mallya.chatapi.model.FriendRequest;
@@ -41,7 +41,7 @@ public class FriendRequestService {
 
         friendRequest.setSender(sender);
         friendRequest.setReceiver(receiver);
-        friendRequest.setStatus(Status.PENDING);
+        friendRequest.setRequestStatus(RequestStatus.PENDING);
 
         friendRequestRepository.save(friendRequest);
         return utilDto.convertFriendRequestToFriendRequestResponseDTO(friendRequest);
@@ -54,10 +54,10 @@ public class FriendRequestService {
         FriendRequest friendRequest = friendRequestRepository.findBySenderAndReceiver(sender,receiver)
                                     .orElseThrow(() -> new FriendRequestException("No request found"));
 
-        if(friendRequest.getStatus() != Status.PENDING){
+        if(friendRequest.getRequestStatus() != RequestStatus.PENDING){
             throw new FriendRequestException("Request is no longer pending");
         }
-        friendRequest.setStatus(Status.ACCEPTED);
+        friendRequest.setRequestStatus(RequestStatus.ACCEPTED);
         friendRequestRepository.save(friendRequest);
         return utilDto.convertFriendRequestToFriendRequestResponseDTO(friendRequest);
     }
@@ -69,11 +69,11 @@ public class FriendRequestService {
         FriendRequest friendRequest = friendRequestRepository.findBySenderAndReceiver(sender,receiver)
                 .orElseThrow(() -> new FriendRequestException("No request found"));
 
-        if(friendRequest.getStatus() != Status.PENDING){
+        if(friendRequest.getRequestStatus() != RequestStatus.PENDING){
             throw new FriendRequestException("Request is no longer pending");
         }
 
-        friendRequest.setStatus(Status.REJECTED);
+        friendRequest.setRequestStatus(RequestStatus.REJECTED);
         friendRequestRepository.delete(friendRequest);
         return utilDto.convertFriendRequestToFriendRequestResponseDTO(friendRequest);
     }
@@ -86,11 +86,11 @@ public class FriendRequestService {
         FriendRequest friendRequest = friendRequestRepository.findBySenderAndReceiver(sender,receiver)
                 .orElseThrow(() -> new FriendRequestException("No request found"));
 
-        if(friendRequest.getStatus() != Status.PENDING){
+        if(friendRequest.getRequestStatus() != RequestStatus.PENDING){
             throw new FriendRequestException("Request is no longer pending");
         }
 
-        friendRequest.setStatus(Status.CANCELLED);
+        friendRequest.setRequestStatus(RequestStatus.CANCELLED);
         friendRequestRepository.delete(friendRequest);
         return utilDto.convertFriendRequestToFriendRequestResponseDTO(friendRequest);
     }
@@ -108,6 +108,23 @@ public class FriendRequestService {
             }
         }
         return list;
+    }
+
+    public List<User> getFriends(String email) {
+        User user = getUserByEmail(email);
+
+        List<FriendRequest> friendRequests = friendRequestRepository.findFriends(user);
+        List<User> friends = new ArrayList<>();
+
+        for (FriendRequest friendRequest : friendRequests) {
+            if (friendRequest.getSender().equals(user)) {
+                friends.add(friendRequest.getReceiver());
+            } else {
+                friends.add(friendRequest.getSender());
+            }
+        }
+
+        return friends;
     }
 
     public List<FriendRequestResponseDTO> getPendingRequests(String email) {

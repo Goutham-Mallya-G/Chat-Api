@@ -5,6 +5,7 @@ import com.mallya.chatapi.dto.friends.FriendRequestResponseDTO;
 import com.mallya.chatapi.dto.friends.FriendResponseDTO;
 import com.mallya.chatapi.dto.message.MessageResponseDTO;
 import com.mallya.chatapi.dto.user.UserResponseDTO;
+import com.mallya.chatapi.dto.user.presence.PresenceResponseDTO;
 import com.mallya.chatapi.model.Conversation;
 import com.mallya.chatapi.model.FriendRequest;
 import com.mallya.chatapi.model.Message;
@@ -31,7 +32,7 @@ public class UtilDTO {
         FriendRequestResponseDTO responseDTO = new FriendRequestResponseDTO();
         responseDTO.setSender(friendRequest.getSender());
         responseDTO.setReceiver(friendRequest.getReceiver());
-        responseDTO.setStatus(friendRequest.getStatus());
+        responseDTO.setRequestStatus(friendRequest.getRequestStatus());
         return responseDTO;
     }
 
@@ -63,5 +64,14 @@ public class UtilDTO {
         responseDTO.setCreatedAt(message.getCreatedAt());
         responseDTO.setConversationID(message.getConversation().getId());
         return responseDTO;
+    }
+
+    public PresenceResponseDTO convertUserToPresenceResponseDTO(User user){
+        PresenceResponseDTO responseDTO = new PresenceResponseDTO();
+        responseDTO.setUserId(user.getId());
+        responseDTO.setUserName(user.getName());
+        responseDTO.setUserStatus(user.getUserStatus());
+        responseDTO.setLastSeen(user.getLastSeen());
+        return  responseDTO;
     }
 }

@@ -1,5 +1,6 @@
 package com.mallya.chatapi.model;
 
+import com.mallya.chatapi.enums.UserStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -32,6 +33,8 @@ public class User {
     private String about = "Hey there";
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    @Enumerated(EnumType.STRING)
+    private UserStatus userStatus;
     private LocalDateTime lastSeen;
     @PrePersist
     public void onCreate(){

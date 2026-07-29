@@ -47,6 +47,11 @@
 
             onConnect: () => {
                 log("Connected");
+
+                client.subscribe(
+                    "/user/queue/presence",
+                    message => log("Presence: " + message.body)
+                );
             },
 
             onStompError: frame => {

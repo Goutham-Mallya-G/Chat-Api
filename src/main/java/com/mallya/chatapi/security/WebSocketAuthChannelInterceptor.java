@@ -20,9 +20,8 @@ public class WebSocketAuthChannelInterceptor implements ChannelInterceptor {
 
     @Override
     public Message<?> preSend(Message<?> message, MessageChannel channel){
-        System.out.println("Interceptor called");
 
-        StompHeaderAccessor accessor = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);        System.out.println(accessor.getCommand());
+        StompHeaderAccessor accessor = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
         if (StompCommand.CONNECT.equals(accessor.getCommand())) {
             String authHeader = accessor.getFirstNativeHeader("Authorization");
             if(authHeader == null || !authHeader.startsWith("Bearer ")) {
@@ -37,7 +36,6 @@ public class WebSocketAuthChannelInterceptor implements ChannelInterceptor {
                 System.out.println("JWT VALID");
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
                 accessor.setUser(authentication);
-                System.out.println("User set: " + accessor.getUser());
             }
         }
         return message;

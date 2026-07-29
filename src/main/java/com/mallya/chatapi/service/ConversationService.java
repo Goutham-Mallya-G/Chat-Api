@@ -2,7 +2,7 @@ package com.mallya.chatapi.service;
 
 import com.mallya.chatapi.dto.conversation.ConversationResponseDTO;
 import com.mallya.chatapi.dto.util.UtilDTO;
-import com.mallya.chatapi.enums.Status;
+import com.mallya.chatapi.enums.RequestStatus;
 import com.mallya.chatapi.exceptions.ConversationException;
 import com.mallya.chatapi.exceptions.FriendRequestException;
 import com.mallya.chatapi.exceptions.UserException;
@@ -13,16 +13,10 @@ import com.mallya.chatapi.repository.ConversationRepository;
 import com.mallya.chatapi.repository.FriendRequestRepository;
 import com.mallya.chatapi.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -49,7 +43,7 @@ public class ConversationService {
         FriendRequest friendRequest = friendRequestRepository.findFriendship(friend,user)
                 .orElseThrow(() -> new FriendRequestException("No connection established"));
 
-        if(!friendRequest.getStatus().equals(Status.ACCEPTED)){
+        if(!friendRequest.getRequestStatus().equals(RequestStatus.ACCEPTED)){
             throw new FriendRequestException("You are not friends");
         }
 

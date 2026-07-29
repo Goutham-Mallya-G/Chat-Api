@@ -16,7 +16,7 @@ public interface FriendRequestRepository extends JpaRepository<FriendRequest, Lo
     select fr
      from FriendRequest fr
      where (fr.sender = :user or fr.receiver = :user)
-     and fr.status = 'ACCEPTED'
+     and fr.requestStatus = 'ACCEPTED'
 """)
     List<FriendRequest> findFriends(User user);
 
@@ -24,7 +24,7 @@ public interface FriendRequestRepository extends JpaRepository<FriendRequest, Lo
     select fr
      from FriendRequest fr
      where (fr.receiver = :user)
-     and fr.status = 'PENDING'
+     and fr.requestStatus = 'PENDING'
 """)
     List<FriendRequest> findPendingRequests(User user);
 

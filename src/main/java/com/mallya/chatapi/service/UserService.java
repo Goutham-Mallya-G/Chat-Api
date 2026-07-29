@@ -1,17 +1,23 @@
 package com.mallya.chatapi.service;
 
+import com.mallya.chatapi.dto.friends.FriendResponseDTO;
 import com.mallya.chatapi.dto.user.UpdatePasswordRequestDTO;
 import com.mallya.chatapi.dto.user.UserResponseDTO;
 import com.mallya.chatapi.dto.user.UserUpdateRequestDTO;
+import com.mallya.chatapi.dto.user.presence.PresenceResponseDTO;
 import com.mallya.chatapi.dto.util.UtilDTO;
+import com.mallya.chatapi.enums.UserStatus;
 import com.mallya.chatapi.exceptions.UserException;
 import com.mallya.chatapi.model.User;
 import com.mallya.chatapi.repository.UserRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -19,8 +25,10 @@ import java.util.Map;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final FriendRequestService friendRequestService;
     private final PasswordEncoder passwordEncoder;
     private final UtilDTO utilDTO;
+    private final SimpMessagingTemplate messagingTemplate;
 
     public UserResponseDTO getUser(String email) {
         User user = getUserByEmail(email);
@@ -73,5 +81,37 @@ public class UserService {
     private User getUserByEmail(String email) {
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new UserException("No user found"));
+    }
+
+    public void setUserOnline(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UserException("No user found"));
+
+        user.setUserStatus(UserStatus.ONLINE);
+
+        userRepository.save(user);
+        notifyFriends(user);
+    }
+
+    public void setUserOffline(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UserException("No user found"));
+
+        user.setUserStatus(UserStatus.OFFLINE);
+        user.setLastSeen(LocalDateTime.now());
+
+        userRepository.save(user);
+
+        notifyFriends(user);
+    }
+
+    private void notifyFriends(User user) {
+        PresenceResponseDTO dto = utilDTO.convertUserToPresenceResponseDTO(user);
+
+        List<User> friends = friendRequestService.getFriends(user.getEmail());
+
+        for (User friend : friends) {
+            messagingTemplate.convertAndSendToUser(friend.getEmail(), "/queue/presence", dto);
+        }
     }
 }
