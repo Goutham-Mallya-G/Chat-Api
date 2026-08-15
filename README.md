@@ -748,36 +748,3 @@ Current implementation includes:
 * Online/offline presence
 * Last seen
 * Friend-only presence notifications
-
----
-
-# Future Improvements
-
-The project can be extended with:
-
-* **Read Receipts** — Sent, Delivered, and Read message states.
-* **Typing Indicators** — Real-time typing events.
-* **Media Uploads** — Images and files.
-* **Message Search** — Search by text, date, or sender.
-* **Group Chat** — Group conversations and member management.
-* **Notifications** — Real-time message and friend notifications.
-* **Message Editing** — Edit previously sent messages.
-* **Message Deletion** — Soft-delete messages.
-* **Replies** — Reply to individual messages.
-* **Emoji Reactions** — React to messages.
-* **Pinned Messages** — Pin and unpin important messages.
-* **Refresh Tokens** — Improve JWT lifecycle management.
-* **Rate Limiting** — Protect APIs from abuse.
-* **Redis** — Cache frequently accessed data and manage distributed presence.
-* **Multi-Device Presence** — Track multiple WebSocket sessions so a user is marked offline only after their final active session disconnects.
-* **Testing** — Expand JUnit, Mockito, MockMvc, and integration-test coverage.
-* **Docker** — Containerize the application and PostgreSQL using Docker Compose.
-* **Swagger / OpenAPI** — Provide interactive API documentation.
-
----
-
-# Author
-
-**Goutham Mallya G**
-
-Backend-focused developer building applications with Java, Spring Boot, REST APIs, PostgreSQL, WebSockets, and related backend technologies.
