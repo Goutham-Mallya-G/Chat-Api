@@ -43,6 +43,11 @@ public class FriendsController {
         return ResponseEntity.ok(friendRequestService.getAllFriends(userDetails.getUsername()));
     }
 
+    @GetMapping("/requests/sent")
+    public ResponseEntity<List<FriendRequestResponseDTO>> getSentRequests(@AuthenticationPrincipal UserDetails userDetails){
+        return ResponseEntity.ok(friendRequestService.getSentRequests(userDetails.getUsername()));
+    }
+
     @GetMapping("/requests")
     public ResponseEntity<List<FriendRequestResponseDTO>> getPendingRequests(@AuthenticationPrincipal UserDetails userDetails){
         return ResponseEntity.ok(friendRequestService.getPendingRequests(userDetails.getUsername()));

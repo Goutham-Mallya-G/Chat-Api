@@ -1,6 +1,7 @@
 package com.mallya.chatapi.service;
 
 import com.mallya.chatapi.dto.friends.FriendResponseDTO;
+import com.mallya.chatapi.dto.friends.FriendResponseDTO;
 import com.mallya.chatapi.dto.user.UpdatePasswordRequestDTO;
 import com.mallya.chatapi.dto.user.UserResponseDTO;
 import com.mallya.chatapi.dto.user.UserUpdateRequestDTO;
@@ -33,6 +34,25 @@ public class UserService {
     public UserResponseDTO getUser(String email) {
         User user = getUserByEmail(email);
         return utilDTO.convertUserToUserResponseDTO(user);
+    }
+
+    public List<FriendResponseDTO> searchUsers(String query, String email) {
+        if (query.isBlank()) {
+            return List.of();
+        }
+        User me = getUserByEmail(email);
+        return userRepository.findTop20ByUsernameContainingIgnoreCaseOrNameContainingIgnoreCase(query.trim(), query.trim())
+                .stream()
+                .filter(user -> !user.equals(me))
+                .map(user -> {
+                    FriendResponseDTO dto = new FriendResponseDTO();
+                    dto.setId(user.getId());
+                    dto.setName(user.getName());
+                    dto.setUsername(user.getUsername());
+                    dto.setProfilePic(user.getProfilePic());
+                    return dto;
+                })
+                .toList();
     }
 
     public UserResponseDTO updateUser(@Valid UserUpdateRequestDTO requestDTO, String email) {

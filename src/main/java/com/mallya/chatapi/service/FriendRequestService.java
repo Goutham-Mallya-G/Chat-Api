@@ -137,6 +137,13 @@ public class FriendRequestService {
         return list;
     }
 
+    public List<FriendRequestResponseDTO> getSentRequests(String email) {
+        return friendRequestRepository.findBySenderAndRequestStatus(getUserByEmail(email), RequestStatus.PENDING)
+                .stream()
+                .map(utilDto::convertFriendRequestToFriendRequestResponseDTO)
+                .toList();
+    }
+
     private @NonNull User getUserByEmail(String email) {
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new UserException("No user found"));

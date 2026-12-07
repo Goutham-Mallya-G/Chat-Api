@@ -53,7 +53,7 @@ public class MessageService {
         conversationService.getAuthorizedConversation(conversationId, user);
 
         Pageable pageable = PageRequest.of(page,size);
-        Page<Message> messagePage = messageRepository.findByConversationIdOrderByCreatedAtAsc(conversationId,pageable);
+        Page<Message> messagePage = messageRepository.findByConversationIdOrderByCreatedAtDesc(conversationId,pageable);
         return messagePage.map(utilDTO::convertMessageToMessageResponseDTO);
     }
 

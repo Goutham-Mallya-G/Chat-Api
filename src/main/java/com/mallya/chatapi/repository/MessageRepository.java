@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface MessageRepository extends JpaRepository<Message, Long> {
 
-    Page<Message> findByConversationIdOrderByCreatedAtAsc(
+    Page<Message> findByConversationIdOrderByCreatedAtDesc(
             Long conversationId,
             Pageable pageable
     );

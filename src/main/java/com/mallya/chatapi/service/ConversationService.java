@@ -75,6 +75,13 @@ public class ConversationService {
         return conversation;
     }
 
+    @Transactional(readOnly = true)
+    public boolean isParticipant(Long conversationId, String email) {
+        return conversationRepository.findById(conversationId)
+                .map(c -> c.getParticipants().stream().anyMatch(p -> p.getEmail().equals(email)))
+                .orElse(false);
+    }
+
     public List<ConversationResponseDTO> getConversations(String email) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UserException("Login again"));

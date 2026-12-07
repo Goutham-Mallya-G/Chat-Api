@@ -245,13 +245,7 @@ The custom `WebSocketAuthChannelInterceptor` validates the token and sets the au
 
 ### Chat Messages
 
-Subscribe:
-
-```text
-/user/topic/conversations/{conversationId}
-```
-
-Actually, the application's conversation subscription is:
+Subscribe (participants only):
 
 ```text
 /topic/conversations/{conversationId}
@@ -407,6 +401,14 @@ Delete the authenticated user's account.
 
 ---
 
+# User Search
+
+### `GET /users/search?q=name`
+
+Find users by name or username (up to 20).
+
+---
+
 # Friends
 
 ### `GET /friends`
@@ -416,6 +418,10 @@ Retrieve accepted friends.
 ### `GET /friends/requests`
 
 Retrieve pending incoming friend requests.
+
+### `GET /friends/requests/sent`
+
+Retrieve pending outgoing friend requests.
 
 ### `POST /friends/request/{id}`
 
@@ -468,7 +474,7 @@ Example:
 
 ### `GET /messages/{conversationId}?page=0&size=10`
 
-Retrieve paginated message history for a conversation.
+Retrieve paginated message history for a conversation, newest first (page 0 holds the latest messages).
 
 ---
 
