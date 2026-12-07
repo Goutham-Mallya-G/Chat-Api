@@ -1,5 +1,8 @@
 package com.mallya.chatapi.controller;
 
+import java.util.List;
+import java.util.List;
+import com.mallya.chatapi.dto.friends.FriendResponseDTO;
 import com.mallya.chatapi.dto.user.UpdatePasswordRequestDTO;
 import com.mallya.chatapi.dto.user.UserResponseDTO;
 import com.mallya.chatapi.dto.user.UserUpdateRequestDTO;
@@ -23,6 +26,11 @@ public class UserController {
     @GetMapping("/me")
     public ResponseEntity<UserResponseDTO> getUser(@AuthenticationPrincipal UserDetails userDetails){
         return ResponseEntity.ok(userService.getUser(userDetails.getUsername()));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<FriendResponseDTO>> searchUsers(@RequestParam("q") String query, @AuthenticationPrincipal UserDetails userDetails){
+        return ResponseEntity.ok(userService.searchUsers(query, userDetails.getUsername()));
     }
 
     @PutMapping("/profile")

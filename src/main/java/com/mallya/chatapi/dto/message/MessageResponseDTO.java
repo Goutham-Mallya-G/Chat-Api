@@ -1,8 +1,8 @@
 package com.mallya.chatapi.dto.message;
 
-import lombok.Data;
-
 import java.time.LocalDateTime;
+
+import lombok.Data;
 
 @Data
 public class MessageResponseDTO {
@@ -10,6 +10,8 @@ public class MessageResponseDTO {
     private Long id;
 
     private String content;
+
+    private Long senderId;
 
     private String senderName;
 

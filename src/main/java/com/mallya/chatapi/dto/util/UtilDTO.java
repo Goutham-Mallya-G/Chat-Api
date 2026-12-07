@@ -30,8 +30,8 @@ public class UtilDTO {
 
     public FriendRequestResponseDTO convertFriendRequestToFriendRequestResponseDTO(FriendRequest friendRequest){
         FriendRequestResponseDTO responseDTO = new FriendRequestResponseDTO();
-        responseDTO.setSender(friendRequest.getSender());
-        responseDTO.setReceiver(friendRequest.getReceiver());
+        responseDTO.setSender(convertUserToFriendResponseDTO(friendRequest.getSender()));
+        responseDTO.setReceiver(convertUserToFriendResponseDTO(friendRequest.getReceiver()));
         responseDTO.setRequestStatus(friendRequest.getRequestStatus());
         return responseDTO;
     }
@@ -44,6 +44,8 @@ public class UtilDTO {
         responseDTO.setAbout(friend.getAbout());
         responseDTO.setProfilePic(friend.getProfilePic());
         responseDTO.setName(friend.getName());
+        responseDTO.setUserStatus(friend.getUserStatus());
+        responseDTO.setLastSeen(friend.getLastSeen());
         return responseDTO;
     }
 
@@ -60,6 +62,7 @@ public class UtilDTO {
         MessageResponseDTO responseDTO = new MessageResponseDTO();
         responseDTO.setId(message.getId());
         responseDTO.setContent(message.getContent());
+        responseDTO.setSenderId(message.getSender().getId());
         responseDTO.setSenderName(message.getSender().getName());
         responseDTO.setCreatedAt(message.getCreatedAt());
         responseDTO.setConversationID(message.getConversation().getId());

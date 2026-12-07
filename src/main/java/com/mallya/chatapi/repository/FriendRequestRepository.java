@@ -1,5 +1,6 @@
 package com.mallya.chatapi.repository;
 
+import com.mallya.chatapi.enums.RequestStatus;
 import com.mallya.chatapi.model.FriendRequest;
 import com.mallya.chatapi.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -27,6 +28,8 @@ public interface FriendRequestRepository extends JpaRepository<FriendRequest, Lo
      and fr.requestStatus = 'PENDING'
 """)
     List<FriendRequest> findPendingRequests(User user);
+
+    List<FriendRequest> findBySenderAndRequestStatus(User sender, RequestStatus requestStatus);
 
     boolean existsBySenderAndReceiverOrReceiverAndSender(
             User sender1,
